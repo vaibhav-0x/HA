@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrandLOL 😂 — Brand Receipt &amp; Meme Generator</title>
+    <meta
+      name="description"
+      content="Turn any brand into a hilarious thermal-paper receipt. Expose its personality, roast its marketing, and create shareable memes."
+    />
+    <meta property="og:title" content="BrandLOL 😂 — Brand Receipt &amp; Meme Generator" />
+    <meta
+      property="og:description"
+      content="Turn any brand into a hilarious thermal-paper receipt. Expose its personality, roast its marketing, and create shareable memes."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#receipt-generator">Skip to Receipt Generator</a>
+
+    <!-- Confetti overlay canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Toast notification container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Navigation Bar -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-logo" aria-label="BrandLOL Home">
+          <span class="brand-wordmark">Brand<span class="brand-accent">LOL</span></span>
+          <span class="brand-emoji" aria-hidden="true">😂</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#receipt-generator" class="nav-link">Brand Receipt</a>
+          <a href="#meme-generator" class="nav-link">Meme Generator</a>
+          <a href="#about" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#receipt-generator" class="btn btn-primary btn-sm" id="nav-create-btn">
+            Create Now
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#home" class="mobile-nav-link">Home</a>
+          <a href="#receipt-generator" class="mobile-nav-link">Brand Receipt</a>
+          <a href="#meme-generator" class="mobile-nav-link">Meme Generator</a>
+          <a href="#about" class="mobile-nav-link">About</a>
+          <a href="#receipt-generator" class="btn btn-primary mobile-cta-btn">Create Now</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-section" id="home">
+        <div class="hero-ambient" aria-hidden="true">
+          <div class="ambient-orb orb-purple"></div>
+          <div class="ambient-orb orb-yellow"></div>
+          <div class="ambient-orb orb-neon"></div>
+        </div>
+
+        <!-- Floating Laughing Emojis -->
+        <div class="floating-emojis" aria-hidden="true">
+          <span class="float-emoji fe-1">😂</span>
+          <span class="float-emoji fe-2">🤣</span>
+          <span class="float-emoji fe-3">🧾</span>
+          <span class="float-emoji fe-4">😂</span>
+          <span class="float-emoji fe-5">💸</span>
+          <span class="float-emoji fe-6">🔥</span>
+        </div>
+
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="hero-kicker">Receipt Roasting Studio · Zero Sign-Up · 100% Browser-Powered</p>
+            <h1 class="hero-title">
+              Your Brand Deserves a <span class="text-gradient">Reality Check</span> 😂
+            </h1>
+            <p class="hero-subtitle">
+              Turn any brand into a hilarious receipt. Expose its personality, roast its marketing,
+              and share the laughter.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#receipt-generator" class="btn btn-primary btn-lg">
+                Generate Brand Receipt
+              </a>
+              <a href="#meme-generator" class="btn btn-secondary btn-lg">
+                Create a Meme
+              </a>
+            </div>
+
+            <div class="quick-try-bar" aria-label="Try popular brands">
+              <span class="quick-try-label">Try roasting:</span>
+              <div class="quick-try-buttons">
+                <button type="button" class="quick-brand-btn" data-brand="Apple" data-category="tech" data-personality="Minimalist, overpriced, courage">
+                  Apple
+                </button>
+                <button type="button" class="quick-brand-btn" data-brand="Starbucks" data-category="food" data-personality="Misspelled names, oat milk, seasonal hype">
+                  Starbucks
+                </button>
+                <button type="button" class="quick-brand-btn" data-brand="Duolingo" data-category="streaming" data-personality="Passive-aggressive owl, guilt trips">
+                  Duolingo
+                </button>
+                <button type="button" class="quick-brand-btn" data-brand="Netflix" data-category="streaming" data-personality="Cancels good shows, asks if still watching">
+                  Netflix
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Receipt Illustration -->
+          <div class="hero-visual">
+            <div class="hero-receipt-stage">
+              <div
+                class="hero-receipt-card"
+                id="hero-demo-receipt"
+                role="button"
+                tabindex="0"
+                title="Click to preview another sample brand receipt"
+                aria-label="Sample brand receipt preview. Click to switch sample brand."
+              >
+                <div class="receipt-edge receipt-edge-top" aria-hidden="true"></div>
+                <div class="hero-receipt-body">
+                  <div class="hero-receipt-head">
+                    <p class="rcpt-store" id="hero-rcpt-store">STARBUCKS AUDIT</p>
+                    <p class="rcpt-meta" id="hero-rcpt-meta">COFFEE &amp; FOOD · SAVAGE MODE</p>
+                  </div>
+                  <div class="rcpt-dash" aria-hidden="true"></div>
+                  <ul class="rcpt-items" id="hero-rcpt-items">
+                    <li><span>1x Venti Ice Cube Cup</span><span>$7.95</span></li>
+                    <li><span>1x Wrong Name On Cup</span><span>$1.50</span></li>
+                    <li><span>1x Splash Of Oat Milk</span><span>$2.25</span></li>
+                    <li><span>1x Wi-Fi Novel Writing</span><span>$0.00</span></li>
+                  </ul>
+                  <div class="rcpt-dash" aria-hidden="true"></div>
+                  <div class="rcpt-total-row">
+                    <span>TOTAL DUE</span>
+                    <span id="hero-rcpt-total">$11.70</span>
+                  </div>
+                  <p class="rcpt-verdict" id="hero-rcpt-verdict">
+                    "Paid $11 to feel productive for 45 mins."
+                  </p>
+                  <div class="rcpt-barcode" aria-hidden="true"></div>
+                </div>
+                <div class="receipt-edge receipt-edge-bottom" aria-hidden="true"></div>
+              </div>
+              <button
+                type="button"
+                class="hero-cycle-btn"
+                id="hero-cycle-btn"
+                aria-label="Preview next sample receipt"
+              >
+                Next Sample Receipt ↻
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Brand Receipt Generator Section -->
+      <section class="section reveal" id="receipt-generator">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">01 · Brand Receipt Generator</p>
+            <h2 class="section-title">Print a Brutally Honest Brand Bill</h2>
+            <p class="section-lead">
+              Enter any company—global giant or your friend's side-hustle—pick a format like a
+              thermal receipt, movie ticket, or doctor's script, and print an instant reality check.
+            </p>
+          </div>
+
+          <div class="workspace-grid">
+            <!-- Left Panel: Input Form -->
+            <div class="panel form-panel">
+              <form id="receipt-form" novalidate>
+                <div class="form-group">
+                  <label for="brand-name" class="form-label">
+                    Brand Name <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="brand-name"
+                    name="brandName"
+                    class="form-input"
+                    placeholder="e.g., Apple, Starbucks, Tesla, Nike, Your Startup..."
+                    maxlength="42"
+                    autocomplete="off"
+                    required
+                  />
+                  <p class="field-error" id="brand-name-error" role="alert" hidden></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="brand-category" class="form-label">Brand Category</label>
+                  <div class="select-wrap">
+                    <select id="brand-category" name="brandCategory" class="form-select">
+                      <option value="tech">Tech &amp; Gadgets</option>
+                      <option value="food">Coffee &amp; Fast Food</option>
+                      <option value="fashion">Fashion &amp; Streetwear</option>
+                      <option value="streaming">Streaming &amp; Social Media</option>
+                      <option value="luxury">Luxury &amp; Beauty</option>
+                      <option value="fitness">Fitness &amp; Wellness</option>
+                      <option value="saas">SaaS &amp; Startups</option>
+                      <option value="finance">Finance &amp; Crypto</option>
+                      <option value="travel">Airlines &amp; Travel</option>
+                      <option value="other">Other / Mystery Brand</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="brand-personality" class="form-label">
+                    Brand Personality <span class="optional-label">(optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="brand-personality"
+                    name="brandPersonality"
+                    class="form-input"
+                    placeholder="e.g., Overpriced, minimalist, AI-obsessed, chaotic, eco..."
+                    maxlength="90"
+                    autocomplete="off"
+                  />
+                  <p class="field-hint">
+                    Add traits or quirks to inject tailored roast items into the bill.
+                  </p>
+                </div>
+
+                <fieldset class="form-group template-fieldset">
+                  <legend class="form-label">Choose Receipt Template</legend>
+                  <div class="receipt-template-selector" id="receipt-template-selector" role="radiogroup" aria-label="Receipt template">
+                    <label class="rcpt-tpl-option">
+                      <input type="radio" name="receiptTemplate" value="thermal" checked />
+                      <span class="rcpt-tpl-card">
+                        <span class="rcpt-tpl-icon" aria-hidden="true">🧾</span>
+                        <span class="rcpt-tpl-name">Thermal Bill</span>
+                      </span>
+                    </label>
+                    <label class="rcpt-tpl-option">
+                      <input type="radio" name="receiptTemplate" value="ticket" />
+                      <span class="rcpt-tpl-card">
+                        <span class="rcpt-tpl-icon" aria-hidden="true">🎬</span>
+                        <span class="rcpt-tpl-name">Movie Ticket</span>
+                      </span>
+                    </label>
+                    <label class="rcpt-tpl-option">
+                      <input type="radio" name="receiptTemplate" value="doctor" />
+                      <span class="rcpt-tpl-card">
+                        <span class="rcpt-tpl-icon" aria-hidden="true">🩺</span>
+                        <span class="rcpt-tpl-name">Doctor Script</span>
+                      </span>
+                    </label>
+                    <label class="rcpt-tpl-option">
+                      <input type="radio" name="receiptTemplate" value="boarding" />
+                      <span class="rcpt-tpl-card">
+                        <span class="rcpt-tpl-icon" aria-hidden="true">✈️</span>
+                        <span class="rcpt-tpl-name">Boarding Pass</span>
+                      </span>
+                    </label>
+                    <label class="rcpt-tpl-option">
+                      <input type="radio" name="receiptTemplate" value="citation" />
+                      <span class="rcpt-tpl-card">
+                        <span class="rcpt-tpl-icon" aria-hidden="true">🚨</span>
+                        <span class="rcpt-tpl-name">Parking Fine</span>
+                      </span>
+                    </label>
+                    <label class="rcpt-tpl-option">
+                      <input type="radio" name="receiptTemplate" value="hotel" />
+                      <span class="rcpt-tpl-card">
+                        <span class="rcpt-tpl-icon" aria-hidden="true">🏨</span>
+                        <span class="rcpt-tpl-name">Hotel Folio</span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-group humor-fieldset">
+                  <legend class="form-label">Select Humor Level</legend>
+                  <div class="humor-selector" role="radiogroup" aria-label="Humor level">
+                    <label class="humor-option">
+                      <input type="radio" name="humorLevel" value="mild" />
+                      <span class="humor-card">
+                        <span class="humor-name">Mild</span>
+                        <span class="humor-desc">Playful tease</span>
+                      </span>
+                    </label>
+                    <label class="humor-option">
+                      <input type="radio" name="humorLevel" value="savage" checked />
+                      <span class="humor-card">
+                        <span class="humor-name">Savage</span>
+                        <span class="humor-desc">Sharp roast</span>
+                      </span>
+                    </label>
+                    <label class="humor-option">
+                      <input type="radio" name="humorLevel" value="brutal" />
+                      <span class="humor-card">
+                        <span class="humor-name">Absolutely Brutal</span>
+                        <span class="humor-desc">Zero mercy</span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn btn-primary btn-full btn-lg" id="generate-receipt-btn">
+                    <span class="btn-label">Generate My Receipt 😂</span>
+                    <span class="btn-loader" aria-hidden="true" hidden>
+                      <span class="spinner"></span>
+                      <span id="loader-status-text">Auditing hype...</span>
+                    </span>
+                  </button>
+                </div>
+              </form>
+
+              <div class="preset-strip">
+                <span class="preset-strip-label">Quick presets:</span>
+                <div class="preset-buttons">
+                  <button type="button" class="preset-btn" data-brand="Tesla" data-category="tech" data-personality="Futuristic, software updates, loud fanbase">Tesla</button>
+                  <button type="button" class="preset-btn" data-brand="Spotify" data-category="streaming" data-personality="Wrapped obsession, shuffle drama, ads">Spotify</button>
+                  <button type="button" class="preset-btn" data-brand="Nike" data-category="fashion" data-personality="Sneaker drops, hype, swoosh">Nike</button>
+                  <button type="button" class="preset-btn" data-brand="Adobe" data-category="saas" data-personality="Subscriptions, cancellation fees, updates">Adobe</button>
+                  <button type="button" class="preset-btn" data-brand="IKEA" data-category="other" data-personality="Allen wrench, meatballs, maze">IKEA</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Thermal Receipt Printer Stage -->
+            <div class="receipt-output-column">
+              <div class="printer-housing">
+                <div class="printer-slot" aria-hidden="true">
+                  <div class="printer-slot-inner"></div>
+                </div>
+
+                <div class="receipt-paper-viewport">
+                  <article
+                    class="thermal-receipt"
+                    id="thermal-receipt"
+                    data-template="thermal"
+                    aria-label="Generated Brand Receipt"
+                  >
+                    <div class="receipt-edge receipt-edge-top" aria-hidden="true"></div>
+                    <div class="receipt-top-band" id="receipt-top-band" hidden></div>
+
+                    <div class="thermal-receipt-inner">
+                      <header class="receipt-header">
+                        <p class="receipt-agency" id="receipt-agency-text">*** BRANDLOL REALITY CHECK ***</p>
+                        <div class="receipt-title-row">
+                          <span class="receipt-rx-symbol" id="receipt-rx-symbol" aria-hidden="true" hidden>℞</span>
+                          <div class="receipt-title-stack">
+                            <span class="receipt-brand-prefix" id="receipt-brand-prefix" hidden></span>
+                            <h3 class="receipt-brand-title" id="receipt-brand-title">APPLE</h3>
+                          </div>
+                        </div>
+                        <p class="receipt-submeta">
+                          <span id="receipt-category-text">TECH &amp; GADGETS</span>
+                          <span aria-hidden="true"> · </span>
+                          <span id="receipt-humor-text">SAVAGE</span>
+                        </p>
+                        <div class="receipt-special-strip" id="receipt-special-strip" hidden></div>
+                        <div class="receipt-meta-grid">
+                          <span id="receipt-date-text">DATE: DEC 12, 2026</span>
+                          <span id="receipt-order-text">BILL #BL-4092</span>
+                        </div>
+                        <p class="receipt-cashier" id="receipt-cashier-text">
+                          AUDITOR: SARCASM BOT #04
+                        </p>
+                      </header>
+
+                      <div class="receipt-divider" aria-hidden="true"></div>
+
+                      <div class="receipt-col-head" aria-hidden="true">
+                        <span id="receipt-col-left">QTY ITEM DESCRIPTION</span>
+                        <span id="receipt-col-right">AMOUNT</span>
+                      </div>
+
+                      <div class="receipt-divider light" aria-hidden="true"></div>
+
+                      <ul class="receipt-item-list" id="receipt-item-list">
+                        <!-- Populated dynamically by script.js -->
+                      </ul>
+
+                      <div class="receipt-divider" aria-hidden="true"></div>
+
+                      <div class="receipt-totals">
+                        <div class="receipt-calc-row">
+                          <span>SUBTOTAL</span>
+                          <span id="receipt-subtotal">$1,299.98</span>
+                        </div>
+                        <div class="receipt-calc-row">
+                          <span id="receipt-tax-label">AUDACITY TAX (18%)</span>
+                          <span id="receipt-tax-amount">$234.00</span>
+                        </div>
+                        <div class="receipt-calc-row receipt-grand-total">
+                          <span id="receipt-total-label">TOTAL DUE</span>
+                          <span id="receipt-total-amount">$1,533.98</span>
+                        </div>
+                      </div>
+
+                      <div class="receipt-divider receipt-perforation" aria-hidden="true"></div>
+
+                      <p class="receipt-payment" id="receipt-payment-text">
+                        PAID VIA: BLIND BRAND LOYALTY
+                      </p>
+
+                      <blockquote class="receipt-comment" id="receipt-comment-text">
+                        "Sold separately: the charger, the cable, and your financial recovery."
+                      </blockquote>
+
+                      <div class="receipt-extra-stamp" id="receipt-extra-stamp" hidden></div>
+
+                      <div class="receipt-rating-box">
+                        <span class="receipt-rating-stars" id="receipt-rating-stars" aria-hidden="true">★★★★★</span>
+                        <p class="receipt-rating-label" id="receipt-rating-label">
+                          RATING: 4.9/5 — CERTIFIED REALITY CHECK
+                        </p>
+                      </div>
+
+                      <div class="receipt-barcode-wrap" aria-hidden="true">
+                        <div class="rcpt-barcode large"></div>
+                        <p class="receipt-serial" id="receipt-serial-text">BL-2026-8841-LOL</p>
+                      </div>
+
+                      <p class="receipt-footer-note" id="receipt-footer-note">NO REFUNDS ON MARKETING HYPE.</p>
+                    </div>
+
+                    <div class="receipt-edge receipt-edge-bottom" aria-hidden="true"></div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Receipt Actions -->
+              <div class="receipt-actions" aria-label="Receipt actions">
+                <button type="button" class="btn btn-action" id="copy-receipt-btn">
+                  Copy Text
+                </button>
+                <button type="button" class="btn btn-action" id="download-receipt-btn">
+                  Download PNG
+                </button>
+                <button type="button" class="btn btn-action" id="share-receipt-btn">
+                  Share Receipt
+                </button>
+                <button type="button" class="btn btn-action btn-action-accent" id="reroll-receipt-btn">
+                  Roast Again ↻
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meme Generator Section -->
+      <section class="section section-alt reveal" id="meme-generator">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">02 · Meme Generator</p>
+            <h2 class="section-title">Turn Brand Truths Into Instant Memes</h2>
+            <p class="section-lead">
+              Pick a built-in template, type your roast, preview live on canvas, and download a
+              crisp PNG ready for your group chat.
+            </p>
+          </div>
+
+          <div class="meme-workspace-grid">
+            <!-- Left: Meme Controls -->
+            <div class="panel meme-controls-panel">
+              <div class="form-group">
+                <span class="form-label">Choose a Template (8 Built-In)</span>
+                <div
+                  class="template-grid"
+                  id="meme-template-grid"
+                  role="radiogroup"
+                  aria-label="Meme templates"
+                >
+                  <!-- Populated dynamically with canvas preview thumbnails by script.js -->
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="meme-top-text" class="form-label">Top Text</label>
+                <input
+                  type="text"
+                  id="meme-top-text"
+                  class="form-input"
+                  placeholder="Enter top caption..."
+                  maxlength="80"
+                  value="RELEASING A FINISHED PRODUCT"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="meme-bottom-text" class="form-label">Bottom Text</label>
+                <input
+                  type="text"
+                  id="meme-bottom-text"
+                  class="form-input"
+                  placeholder="Enter bottom caption..."
+                  maxlength="80"
+                  value="ADDING 'AI-POWERED' TO A TOASTER"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="meme-caption-text" class="form-label">
+                  Meme Caption / Punchline Tag <span class="optional-label">(optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="meme-caption-text"
+                  class="form-input"
+                  placeholder="Optional extra punchline or brand handle..."
+                  maxlength="70"
+                  value="Marketing team deserves a raise 😂"
+                />
+              </div>
+
+              <div class="meme-style-row">
+                <div class="form-group compact">
+                  <label for="meme-font-size" class="form-label">
+                    Text Size: <span id="meme-font-size-val">44</span>px
+                  </label>
+                  <input
+                    type="range"
+                    id="meme-font-size"
+                    class="range-input"
+                    min="26"
+                    max="62"
+                    value="44"
+                  />
+                </div>
+
+                <div class="form-group compact">
+                  <span class="form-label">Text Color</span>
+                  <div class="color-swatches" role="radiogroup" aria-label="Meme text color">
+                    <button
+                      type="button"
+                      class="color-swatch active"
+                      data-color="#ffffff"
+                      aria-label="Classic White"
+                      title="Classic White"
+                      style="background: #ffffff"
+                    ></button>
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color="#fde047"
+                      aria-label="Meme Yellow"
+                      title="Meme Yellow"
+                      style="background: #fde047"
+                    ></button>
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color="#38f8a7"
+                      aria-label="Neon Mint"
+                      title="Neon Mint"
+                      style="background: #38f8a7"
+                    ></button>
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color="#f472b6"
+                      aria-label="Hot Pink"
+                      title="Hot Pink"
+                      style="background: #f472b6"
+                    ></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="meme-btn-row">
+                <button type="button" class="btn btn-secondary" id="random-meme-btn">
+                  Random Meme Caption 🎲
+                </button>
+                <button type="button" class="btn btn-ghost" id="reset-meme-btn">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Live Canvas Preview -->
+            <div class="meme-preview-column">
+              <div class="canvas-frame">
+                <canvas
+                  id="meme-canvas"
+                  width="800"
+                  height="640"
+                  aria-label="Live meme preview"
+                ></canvas>
+              </div>
+
+              <div class="meme-export-bar">
+                <button type="button" class="btn btn-primary btn-lg" id="download-meme-btn">
+                  Download Meme PNG
+                </button>
+                <button type="button" class="btn btn-action" id="share-meme-btn">
+                  Share Meme
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section class="section reveal" id="how-it-works">
+        <div class="container">
+          <div class="section-header centered">
+            <p class="section-eyebrow">03 · How It Works</p>
+            <h2 class="section-title">Three Steps to Instant Brand Honesty</h2>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-number">01</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-title">Enter a brand.</h3>
+              <p class="step-text">
+                Type any famous company, trend, or startup. Choose its category, add a personality
+                quirk, and pick how spicy the roast should be.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-number">02</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                    <path d="M8 7h8" />
+                    <path d="M8 11h8" />
+                    <path d="M8 15h5" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-title">Generate its hilarious receipt.</h3>
+              <p class="step-text">
+                Watch a realistic thermal-paper bill print out locally in your browser—complete
+                with absurd line items, audacity tax, and a roast rating.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-top">
+                <span class="step-number">03</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="step-title">Download and share the result.</h3>
+              <p class="step-text">
+                Copy the formatted receipt text, save a high-res PNG, or jump into the meme studio
+                and share it straight to friends and teammates.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="section section-alt reveal" id="about">
+        <div class="container">
+          <div class="about-layout">
+            <div class="about-copy">
+              <p class="section-eyebrow">04 · About BrandLOL</p>
+              <h2 class="section-title">Marketing doesn't always have to be serious.</h2>
+              <p class="about-text">
+                BrandLOL is an experimental entertainment project built to poke gentle (and
+                occasionally ruthless) fun at modern brand personalities, buzzword-packed ad
+                campaigns, and everyday consumer culture.
+              </p>
+              <p class="about-text">
+                Every receipt and meme is generated right inside your browser—no accounts, no
+                paywalls, and no corporate committee meetings required. Just punchy humor ready to
+                screenshot and share.
+              </p>
+            </div>
+
+            <div class="about-highlights">
+              <div class="highlight-row">
+                <span class="highlight-label">Engine</span>
+                <span class="highlight-value">100% Local JavaScript — Zero APIs or Tracking</span>
+              </div>
+              <div class="highlight-row">
+                <span class="highlight-label">Receipt Vault</span>
+                <span class="highlight-value">6 Paper Templates · 10 Categories · 3 Spice Levels</span>
+              </div>
+              <div class="highlight-row">
+                <span class="highlight-label">Meme Studio</span>
+                <span class="highlight-value">8 Built-In Canvas Templates · Instant PNG Export</span>
+              </div>
+              <div class="highlight-row">
+                <span class="highlight-label">Built For</span>
+                <span class="highlight-value">Marketers, Designers, Founders &amp; Meme Enthusiasts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo">
+            <span class="brand-wordmark">Brand<span class="brand-accent">LOL</span></span>
+            <span class="brand-emoji" aria-hidden="true">😂</span>
+          </a>
+          <p class="footer-tagline">
+            Receipts for brands with main-character syndrome.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#home" class="footer-link">Home</a>
+          <a href="#receipt-generator" class="footer-link">Brand Receipt</a>
+          <a href="#meme-generator" class="footer-link">Meme Generator</a>
+          <a href="#how-it-works" class="footer-link">How It Works</a>
+          <a href="#about" class="footer-link">About</a>
+        </nav>
+
+        <div class="footer-share">
+          <button type="button" class="btn btn-secondary btn-sm" id="footer-share-btn">
+            Share BrandLOL ↗
+          </button>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="copyright">© <span id="current-year">2026</span> BrandLOL. Parody &amp; entertainment only — all roasts made with love.</p>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
